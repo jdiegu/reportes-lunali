@@ -1,15 +1,15 @@
 <template>
   <RouterLink :to="to" class="no-underline card p-3 sm:p-4 flex flex-col gap-2.5 no-underline hover:card-hover transition-all duration-200"
               style="color: var(--text-secondary); text-decoration: none;">
-    <div class="flex items-center justify-between gap-2">
+  <div class="flex items-center justify-between gap-2">
       <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0" :style="{ background: iconBg }">
         <Icon :icon="icon" class="w-4 h-4 sm:w-5 sm:h-5" :style="{ color: iconColor }" />
-      </div>
+   </div>
       <ChevronRight class="w-4 h-4 shrink-0" style="color: var(--text-muted);" />
-    </div>
-    <p class="text-sm sm:text-base font-semibold leading-tight" style="color: var(--text-primary);">{{ label }}</p>
-    <p class="text-[10px] sm:text-xs" style="color: var(--text-muted);">{{ subtitle }}</p>
-  </RouterLink>
+  </div>
+    <p class="text-sm sm:text-base font-semibold leading-tight" style="color: var(--text-primary);">{{ label }} </p>
+    <p class="text-[10px] sm:text-xs" style="color: var(--text-muted);">{{ subtitle }} </p>
+ </RouterLink>
 </template>
 
 <script setup>

@@ -1,41 +1,41 @@
 <template>
-  <Teleport to="body">
-    <Transition name="modal">
-      <div v-if="visible" class="fixed inset-0 z-[200] flex items-center justify-center p-4">
-        <div class="absolute inset-0"
+ <Teleport to="body">
+  <Transition name="modal">
+   <div v-if="visible" class="fixed inset-0 z-[200] flex items-center justify-center p-4">
+    <div class="absolute inset-0"
              style="background: rgba(0,0,0,0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"
-             @click="cancel"></div>
-        <div class="relative w-full max-w-sm rounded-2xl overflow-hidden dialog-card">
-          <div class="h-1 w-full" :style="barStyle"></div>
+       @click="cancel"> </div>
+    <div class="relative w-full max-w-sm rounded-2xl overflow-hidden dialog-card">
+          <div class="h-1 w-full" :style="barStyle"> </div>
           <div class="px-6 pt-5 pb-4" style="background: var(--bg-card);">
-            <div class="flex items-start gap-3.5">
-              <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0"
+      <div class="flex items-start gap-3.5">
+       <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0"
                    :style="iconWrapStyle">
-                <AlertTriangle v-if="type === 'danger'" class="w-5 h-5" />
-                <AlertTriangle v-else-if="type === 'warning'" class="w-5 h-5" />
-                <Info v-else class="w-5 h-5" />
-              </div>
-              <div class="flex-1 min-w-0 pt-0.5">
-                <p class="text-base sm:text-lg font-display font-bold leading-snug" style="color: var(--text-primary);">{{ title }}</p>
-                <p class="text-sm mt-2 leading-relaxed" style="color: var(--text-secondary); line-height: 1.7;">{{ message }}</p>
-              </div>
-            </div>
-          </div>
+        <AlertTriangle v-if="type === 'danger'" class="w-5 h-5" />
+        <AlertTriangle v-else-if="type === 'warning'" class="w-5 h-5" />
+        <Info v-else class="w-5 h-5" />
+       </div>
+       <div class="flex-1 min-w-0 pt-0.5">
+                <p class="text-base sm:text-lg font-display font-bold leading-snug" style="color: var(--text-primary);">{{ title }} </p>
+                <p class="text-sm mt-2 leading-relaxed" style="color: var(--text-secondary); line-height: 1.7;">{{ message }} </p>
+       </div>
+      </div>
+     </div>
           <div class="flex justify-end gap-2.5 px-6 pb-5 pt-1" style="background: var(--bg-card);">
             <button @click="cancel" :disabled="loading"
-                    class="btn-dialog-secondary">
-              Cancelar
-            </button>
+           class="btn-dialog-secondary">
+        Cancelar
+      </button>
             <button @click="confirm" :disabled="loading"
                     :class="['btn-dialog-confirm', confirmBtnClass]">
-              <Loader2 v-if="loading" class="w-4 h-4 animate-spin" />
-              <span v-else>{{ confirmText }}</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </Transition>
-  </Teleport>
+       <Loader2 v-if="loading" class="w-4 h-4 animate-spin" />
+       <span v-else>{{ confirmText }} </span>
+      </button>
+     </div>
+    </div>
+   </div>
+  </Transition>
+ </Teleport>
 </template>
 
 <script setup>

@@ -1,129 +1,129 @@
 <template>
-  <div class="unavailable-page min-h-screen flex flex-col relative overflow-hidden">
+ <div class="unavailable-page min-h-screen flex flex-col relative overflow-hidden">
 
-    <div class="bg-orbs pointer-events-none" aria-hidden="true">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-    </div>
+  <div class="bg-orbs pointer-events-none" aria-hidden="true">
+   <div class="orb orb-1"> </div>
+   <div class="orb orb-2"> </div>
+  </div>
 
-    <div class="grid-dots pointer-events-none" aria-hidden="true"></div>
+  <div class="grid-dots pointer-events-none" aria-hidden="true"> </div>
 
     <header class="relative z-10 border-b shrink-0 header-glass" :style="{ borderColor: 'var(--border-color)' }">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-14 sm:h-16">
-          <div class="flex items-center gap-2.5">
+     <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden shrink-0 ring-2 header-logo-ring">
-              <img src="/icon.png" alt="Lunali" class="w-full h-full object-cover" />
-            </div>
-            <span class="font-display text-lg sm:text-xl font-bold" style="color: var(--text-primary);">Lunali</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <button @click="toggleTheme" class="icon-btn" :title="isDark ? 'Modo claro' : 'Modo oscuro'">
-              <svg v-if="isDark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-              </svg>
-              <svg v-else class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-              </svg>
-            </button>
-            <button @click="logout" class="logout-pill">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-              </svg>
-              <span class="hidden sm:inline">Salir</span>
-            </button>
-          </div>
-        </div>
+       <img src="/icon.png" alt="Lunali" class="w-full h-full object-cover" />
       </div>
-    </header>
+            <span class="font-display text-lg sm:text-xl font-bold" style="color: var(--text-primary);">Lunali</span>
+     </div>
+     <div class="flex items-center gap-2">
+            <button @click="toggleTheme" class="icon-btn" :title="isDark ? 'Modo claro' : 'Modo oscuro'">
+       <svg v-if="isDark" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+       </svg>
+       <svg v-else class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+       </svg>
+      </button>
+      <button @click="logout" class="logout-pill">
+       <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+       </svg>
+              <span class="hidden sm:inline">Salir</span>
+      </button>
+     </div>
+    </div>
+   </div>
+  </header>
 
     <main class="flex-1 flex items-center justify-center p-4 sm:p-6 relative z-10">
-      <div class="w-full max-w-md animate-entrance">
+   <div class="w-full max-w-md animate-entrance">
 
         <div class="unavailable-card p-6 sm:p-8 text-center">
-          <div class="status-badge">
-            <div class="status-dot"></div>
-            <span class="status-text">Servicio temporalmente en pausa</span>
-          </div>
+     <div class="status-badge">
+      <div class="status-dot"> </div>
+      <span class="status-text">Servicio temporalmente en pausa</span>
+     </div>
 
           <div class="logo-container mx-auto my-6 sm:my-7">
-            <div class="logo-ring">
-              <div class="logo-inner">
-                <img src="/icon.png" alt="Lunali" class="logo-img" />
-              </div>
-            </div>
-            <div class="logo-glow"></div>
-            <div class="logo-ring-outer"></div>
-          </div>
+      <div class="logo-ring">
+       <div class="logo-inner">
+        <img src="/icon.png" alt="Lunali" class="logo-img" />
+       </div>
+      </div>
+      <div class="logo-glow"> </div>
+      <div class="logo-ring-outer"> </div>
+     </div>
 
           <h1 class="unavailable-title text-2xl sm:text-[1.75rem]">
-            <span class="gradient-text">Reportes en pausa</span>
-          </h1>
+      <span class="gradient-text">Reportes en pausa</span>
+     </h1>
 
           <p class="unavailable-subtitle text-sm sm:text-[15px] mt-2.5 mb-6">
-            El sistema de reportes no se encuentra disponible en este momento.
-            {{ reopenText }}
-          </p>
+       El sistema de reportes no se encuentra disponible en este momento.
+       {{ reopenText }}
+     </p>
 
-          <div v-if="closureReason" class="reason-card">
-            <div class="reason-card-inner">
-              <div class="reason-icon">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-              </div>
-              <div class="text-left">
-                <p class="reason-label">Motivo del cierre</p>
-                <p class="reason-text">{{ closureReason }}</p>
-              </div>
-            </div>
-          </div>
+     <div v-if="closureReason" class="reason-card">
+      <div class="reason-card-inner">
+       <div class="reason-icon">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+         <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+       </div>
+       <div class="text-left">
+        <p class="reason-label">Motivo del cierre</p>
+        <p class="reason-text">{{ closureReason }} </p>
+       </div>
+      </div>
+     </div>
 
-          <div v-if="reopenText && closureMode === 'scheduled'" class="schedule-note">
-            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <span>Reapertura automática del servicio.</span>
-          </div>
+     <div v-if="reopenText && closureMode === 'scheduled'" class="schedule-note">
+      <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+       <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <span>Reapertura automática del servicio.</span>
+     </div>
 
           <a :href="whatsappGroupLink" target="_blank" rel="noopener" class="group-cta">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-            Ir al grupo de WhatsApp
-          </a>
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+       Ir al grupo de WhatsApp
+     </a>
 
-          <button @click="goBack" class="back-btn">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-            </svg>
-            Volver a mi panel
-          </button>
+     <button @click="goBack" class="back-btn">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+       <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+      </svg>
+       Volver a mi panel
+     </button>
 
-          <p class="help-line">¿Necesitas informacion o ayuda? Escríbenos al grupo.</p>
-        </div>
+     <p class="help-line">¿Necesitas información o ayuda? Escríbenos al grupo.</p>
+    </div>
 
         <p class="text-center text-xs mt-4" style="color: var(--text-muted);">
-          El administrador cerró temporalmente el sistema de reportes.
-        </p>
-      </div>
-    </main>
+      El administrador cerró temporalmente el sistema de reportes.
+    </p>
+   </div>
+  </main>
 
     <footer class="relative z-10 border-t shrink-0 header-glass" :style="{ borderColor: 'var(--border-color)' }">
       <div class="max-w-5xl mx-auto px-5 py-3.5 sm:py-4">
-        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-          <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+     <div class="flex items-center gap-2">
             <img src="/icon.png" alt="Lunali" class="w-5 h-5 rounded object-cover" style="border-radius: 0.25rem" />
-            <span class="text-[13px] font-bold tracking-tight footer-brand">Lunali</span>
-          </div>
-          <div class="w-px h-4" :style="{ background: 'var(--border-color)' }"></div>
-          <span class="text-xs footer-dot">Sistema de reportes</span>
-          <span class="opacity-40">·</span>
-          <span class="text-xs footer-year">© {{ new Date().getFullYear() }}</span>
-        </div>
-      </div>
-    </footer>
-  </div>
+      <span class="text-[13px] font-bold tracking-tight footer-brand">Lunali</span>
+     </div>
+          <div class="w-px h-4" :style="{ background: 'var(--border-color)' }"> </div>
+     <span class="text-xs footer-dot">Sistema de reportes</span>
+     <span class="opacity-40">· </span>
+     <span class="text-xs footer-year">© {{ new Date().getFullYear() }} </span>
+    </div>
+   </div>
+  </footer>
+ </div>
 </template>
 
 <script setup>
@@ -159,14 +159,14 @@ function formatDateTime(value) {
 
 const reopenText = computed(() => {
   if (closureMode.value === 'scheduled') {
-    const formatted = formatDateTime(scheduledOpenAt.value)
+   const formatted = formatDateTime(scheduledOpenAt.value)
     return formatted ? `Reapertura programada para ${formatted}.` : ''
   }
   if (closureMode.value === 'recurring' && recurringDays.value.length) {
-    const days = recurringDays.value
-      .map((i) => DAY_NAMES[i]?.toLowerCase())
-      .filter(Boolean)
-    return `Cerramos la recepción de reportes los ${days.join(', ')}.`
+   const days = recurringDays.value
+   .map((i) => DAY_NAMES[i]?.toLowerCase())
+   .filter(Boolean)
+   return `Cerramos la recepción de reportes los ${days.join(', ')}.`
   }
   return 'Volveremos a recibir reportes pronto.'
 })
@@ -182,7 +182,7 @@ function goBack() {
 
 onMounted(async () => {
   if (!siteSettingsStore.settings) {
-    await siteSettingsStore.fetchStatus()
+   await siteSettingsStore.fetchStatus()
   }
 })
 </script>
@@ -301,7 +301,7 @@ onMounted(async () => {
   height: 82px;
 }
 @media (min-width: 640px) {
-  .logo-container {
+ .logo-container {
     width: 96px;
     height: 96px;
   }

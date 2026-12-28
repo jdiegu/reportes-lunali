@@ -29,7 +29,7 @@ const opts = computed(() => {
       background: "transparent",
       fontFamily: "inherit",
       toolbar: { show: false },
-    },
+   },
     colors: [t.colors.info],
     plotOptions: { bar: { horizontal: true, borderRadius: 4, barHeight: "60%" } },
     grid: t.grid,
@@ -38,14 +38,14 @@ const opts = computed(() => {
       labels: { ...t.axisLabels, formatter: (v) => `$${Number(v).toFixed(0)}` },
       axisBorder: { show: false },
       axisTicks: { show: false },
-    },
+   },
     yaxis: { labels: { ...t.axisLabels, style: { ...t.axisLabels.style, fontSize: "10px" } } },
     dataLabels: { enabled: false },
     legend: { show: false },
     tooltip: {
       theme: t.tooltipTheme,
       y: { formatter: (v) => `$${Number(v).toFixed(2)}` },
-    },
+   },
   };
 });
 </script>

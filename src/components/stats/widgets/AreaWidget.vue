@@ -36,7 +36,7 @@ const opts = computed(() => {
       background: "transparent",
       fontFamily: "inherit",
       toolbar: { show: false },
-    },
+   },
     colors: [color],
     stroke: { curve: "smooth", width: 2 },
     fill: {
@@ -46,28 +46,28 @@ const opts = computed(() => {
         opacityFrom: 0.35,
         opacityTo: 0.02,
         stops: [0, 90, 100],
-      },
     },
+   },
     grid: t.grid,
     xaxis: {
       categories: props.categories,
       labels: t.axisLabels,
       axisBorder: { show: false },
       axisTicks: { show: false },
-    },
+   },
     yaxis: {
       labels: {
-        ...t.axisLabels,
+    ...t.axisLabels,
         formatter: (v) => fmt(v),
-      },
-      tooltip: { enabled: true },
     },
+      tooltip: { enabled: true },
+   },
     dataLabels: { enabled: false },
     legend: { show: false },
     tooltip: {
       theme: t.tooltipTheme,
       y: { formatter: (v) => fmt(v) },
-    },
+   },
   };
 });
 </script>

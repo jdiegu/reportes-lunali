@@ -29,30 +29,30 @@ const opts = computed(() => {
       background: "transparent",
       fontFamily: "inherit",
       toolbar: { show: false },
-    },
+   },
     colors: [t.resolve(props.colorVar)],
     plotOptions: {
       bar: { borderRadius: 4, horizontal: props.horizontal, columnWidth: "55%" },
-    },
+   },
     grid: t.grid,
     xaxis: {
       categories: props.categories,
       labels: t.axisLabels,
       axisBorder: { show: false },
       axisTicks: { show: false },
-    },
+   },
     yaxis: {
       labels: {
-        ...t.axisLabels,
+    ...t.axisLabels,
         formatter: props.horizontal ? undefined : (v) => Number(v).toLocaleString("es-MX"),
-      },
     },
+   },
     dataLabels: { enabled: false },
     legend: { show: false },
     tooltip: {
       theme: t.tooltipTheme,
       y: { formatter: (v) => Number(v).toLocaleString("es-MX") },
-    },
+   },
   };
 });
 </script>

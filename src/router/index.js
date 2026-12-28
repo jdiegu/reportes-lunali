@@ -91,17 +91,10 @@ router.beforeEach(async (to) => {
   if (to.meta.bossOnly && !isBoss) return "/app";
   if (to.meta.userOnly && isAdmin) return "/app/reports";
 
-  if (isLoggedIn && to.path !== "/unavailable" && to.path !== "/login") {
-    const status = await getSiteStatus()
-    const userRole = user?.role
-    const allowedRoles = status.allowedRoles || ['admin', 'boss']
-
-    const shouldBlock =
-      (status.restrictAccess || status.siteClosed) && !allowedRoles.includes(userRole)
-
-    if (shouldBlock && to.path.startsWith('/app/reports/new')) {
-      return "/unavailable"
-    }
+  // La restricción de "sitio cerrado" ya no bloquea acceso general: solo afecta
+  // la creación de nuevos reportes. Se refresca el estado para que la UI lo tenga.
+  if (isLoggedIn && to.path !== "/login") {
+    await getSiteStatus()
   }
 
   return true;

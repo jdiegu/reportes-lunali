@@ -35,7 +35,7 @@ const opts = computed(() => {
       fontFamily: "inherit",
       toolbar: { show: false },
       stacked: false,
-    },
+   },
     colors: [t.resolve(props.colorVar), t.resolve(props.lineColorVar)],
     plotOptions: { bar: { borderRadius: 4, columnWidth: "45%" } },
     stroke: { width: [0, 2.5], curve: "smooth" },
@@ -45,20 +45,20 @@ const opts = computed(() => {
       labels: t.axisLabels,
       axisBorder: { show: false },
       axisTicks: { show: false },
-    },
+   },
     yaxis: [
-      {
+    {
         seriesName: props.barName,
         labels: { ...t.axisLabels, formatter: (v) => Number(v).toLocaleString("es-MX") },
         axisBorder: { show: false },
-      },
-      {
+    },
+    {
         seriesName: props.lineName,
         opposite: true,
         labels: { ...t.axisLabels, formatter: (v) => Number(v).toLocaleString("es-MX") },
         axisBorder: { show: false },
-      },
-    ],
+    },
+   ],
     dataLabels: { enabled: false },
     legend: { position: "bottom", ...t.legend, itemMargin: { horizontal: 8, vertical: 2 } },
     tooltip: { theme: t.tooltipTheme },

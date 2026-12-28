@@ -1,79 +1,79 @@
 <template>
-  <div class="widget">
+ <div class="widget">
     <div class="widget-header" :class="{ 'is-editing': editing }">
-      <span class="widget-title">{{ title }}</span>
-      <button
-        v-if="editing"
-        class="widget-remove"
-        title="Ocultar widget"
-        @click.stop="actions?.removeWidget(type)"
-      >
-        <X class="w-3.5 h-3.5" />
-      </button>
-    </div>
-    <div class="widget-body">
+   <span class="widget-title">{{ title }} </span>
+   <button
+     v-if="editing"
+     class="widget-remove"
+     title="Ocultar widget"
+    @click.stop="actions?.removeWidget(type)"
+    >
+    <X class="w-3.5 h-3.5" />
+   </button>
+  </div>
+  <div class="widget-body">
       <KpisWidget v-if="type === 'kpis'" :loading="loading" />
       <DonutWidget v-else-if="type === 'platforms'" :items="platformItems" :loading="loading" />
       <DonutWidget v-else-if="type === 'status'" :items="statusItems" :loading="loading" />
       <TopUsersWidget v-else-if="type === 'top'" :loading="loading" />
-      <BarWidget
-        v-else-if="type === 'reportsDay'"
+   <BarWidget
+     v-else-if="type === 'reportsDay'"
         :categories="dayCategories"
         :values="reportValues"
-        color-var="--rose-primary"
-        prefix="Reportes"
+     color-var="--rose-primary"
+     prefix="Reportes"
         :loading="loading"
-      />
-      <BarWidget
-        v-else-if="type === 'reportsByHour'"
+    />
+   <BarWidget
+     v-else-if="type === 'reportsByHour'"
         :categories="hourCategories"
         :values="hourValues"
-        color-var="--info"
-        prefix="Reportes"
+     color-var="--info"
+     prefix="Reportes"
         :loading="loading"
-      />
-      <BarWidget
-        v-else-if="type === 'openPlatforms'"
+    />
+   <BarWidget
+     v-else-if="type === 'openPlatforms'"
         :categories="openPlatformCategories"
         :values="openPlatformValues"
-        color-var="--warning"
-        prefix="Pendientes"
-        horizontal
+     color-var="--warning"
+     prefix="Pendientes"
+     horizontal
         :loading="loading"
-      />
-      <AreaWidget
-        v-else-if="type === 'resolutionByDay'"
+    />
+   <AreaWidget
+     v-else-if="type === 'resolutionByDay'"
         :categories="dayCategories"
         :values="resolutionDayValues"
-        color-var="--info"
-        prefix="Horas"
-        fmt-prefix=""
-        fmt-suffix=" hrs"
+     color-var="--info"
+     prefix="Horas"
+     fmt-prefix=""
+     fmt-suffix=" hrs"
         :decimals="1"
         :loading="loading"
-      />
-      <StackedBarWidget
-        v-else-if="type === 'resolutionPlatforms'"
+    />
+   <StackedBarWidget
+     v-else-if="type === 'resolutionPlatforms'"
         :categories="platformCategories"
         :series="platformSeries"
         :loading="loading"
-      />
-      <ComboWidget
-        v-else-if="type === 'reportsVsResolved'"
+    />
+   <ComboWidget
+     v-else-if="type === 'reportsVsResolved'"
         :categories="dayCategories"
-        bar-name="Reportes"
+     bar-name="Reportes"
         :bar-values="reportValues"
-        line-name="Resueltos"
+     line-name="Resueltos"
         :line-values="resolvedValues"
-        color-var="--rose-primary"
-        line-color-var="--success"
+     color-var="--rose-primary"
+     line-color-var="--success"
         :loading="loading"
-      />
-      <div v-else class="h-full flex items-center justify-center">
+    />
+   <div v-else class="h-full flex items-center justify-center">
         <p class="text-xs" style="color: var(--text-muted);">Widget no disponible</p>
-      </div>
-    </div>
+   </div>
   </div>
+ </div>
 </template>
 
 <script setup>
@@ -103,11 +103,11 @@ const WIDGET_TITLES = {
   platforms: "Reportes por plataforma",
   status: "Estado de reportes",
   top: "Top cuentas por saldo",
-  reportsDay: "Reportes por dia",
+  reportsDay: "Reportes por día",
   reportsByHour: "Reportes por hora",
   openPlatforms: "Pendientes por plataforma",
-  resolutionByDay: "Tiempo de resolucion por dia",
-  resolutionPlatforms: "Resolucion por plataforma",
+  resolutionByDay: "Tiempo de resolución por día",
+  resolutionPlatforms: "resolución por plataforma",
   reportsVsResolved: "Reportes vs resueltos",
 };
 
@@ -138,13 +138,13 @@ function buildDays() {
   const days = [];
   const now = new Date();
   for (let i = 29; i >= 0; i--) {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-    days.push({
+   const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+   days.push({
       key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
-        d.getDate(),
-      ).padStart(2, "0")}`,
+     d.getDate(),
+    ).padStart(2, "0")}`,
       label: d.toLocaleDateString("es-MX", { day: "2-digit", month: "2-digit" }),
-    });
+   });
   }
   return days;
 }
@@ -154,8 +154,8 @@ const DAYS = buildDays();
 function sumByKey(rows, dateKey, valueOf) {
   const map = {};
   rows.forEach((r) => {
-    const k = dateKey(r);
-    map[k] = (map[k] || 0) + valueOf(r);
+   const k = dateKey(r);
+   map[k] = (map[k] || 0) + valueOf(r);
   });
   return DAYS.map((d) => map[d.key] || 0);
 }
@@ -166,9 +166,9 @@ const reportValues = computed(() =>
 );
 const resolvedValues = computed(() =>
   sumByKey(
-    (stats.value.statusByDay || []).filter((r) => r.status === "resolved"),
-    (r) => r.date,
-    (r) => r.count,
+   (stats.value.statusByDay || []).filter((r) => r.status === "resolved"),
+   (r) => r.date,
+   (r) => r.count,
   ),
 );
 
@@ -178,7 +178,7 @@ const hourCategories = computed(() =>
 const hourValues = computed(() => {
   const arr = Array(24).fill(0);
   (stats.value.reportsByHour || []).forEach((h) => {
-    if (h.hour >= 0 && h.hour <= 23) arr[h.hour] += h.count;
+   if (h.hour >= 0 && h.hour  <= 23) arr[h.hour] += h.count;
   });
   return arr;
 });
@@ -186,12 +186,12 @@ const hourValues = computed(() => {
 const openPlatformData = computed(() => {
   const map = {};
   (stats.value.platformStatus || []).forEach((r) => {
-    if (r.status === "resolved") return;
-    map[r.platform] = (map[r.platform] || 0) + r.count;
+   if (r.status === "resolved") return;
+   map[r.platform] = (map[r.platform] || 0) + r.count;
   });
   return Object.entries(map)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 8);
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 8);
 });
 const openPlatformCategories = computed(() => openPlatformData.value.map(([p]) => p));
 const openPlatformValues = computed(() => openPlatformData.value.map(([, c]) => c));
@@ -199,7 +199,7 @@ const openPlatformValues = computed(() => openPlatformData.value.map(([, c]) => 
 const resolutionDayValues = computed(() => {
   const map = {};
   (stats.value.avgResolutionByDay || []).forEach((r) => {
-    map[r.date] = r.avgMs;
+   map[r.date] = r.avgMs;
   });
   return DAYS.map((d) =>
     map[d.key] ? Math.round((map[d.key] / 3600000) * 10) / 10 : 0,
@@ -216,8 +216,8 @@ const platformSeries = computed(() => {
     name: STATUS_META[st].label,
     colorVar: STATUS_META[st].var,
     data: platformCategories.value.map(
-      (pl) => rows.find((r) => r.platform === pl && r.status === st)?.count || 0,
-    ),
+    (pl) => rows.find((r) => r.platform === pl && r.status === st)?.count || 0,
+   ),
   }));
 });
 </script>

@@ -1,27 +1,27 @@
 <template>
-  <RouterLink
+ <RouterLink
     :to="item.to"
     :class="[
-      'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 no-underline group',
+    'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 no-underline group',
       isActive ? 'text-white shadow-md' : 'hover:bg-[var(--sidebar-hover-bg)]'
-    ]"
+   ]"
     :style="isActive
       ? { background: 'var(--sidebar-active-bg)', color: 'white' }
       : { color: 'var(--text-secondary)' }"
     :title="!expanded ? item.label : undefined"
   >
-    <svg class="w-[1.125rem] h-[1.125rem] shrink-0 transition-colors duration-200"
+  <svg class="w-[1.125rem] h-[1.125rem] shrink-0 transition-colors duration-200"
          :class="isActive ? 'text-white' : ''"
          :style="!isActive ? { color: 'var(--text-secondary)' } : {}"
-         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" :d="iconPath" />
-    </svg>
-    <Transition name="nav-text">
-      <span v-show="expanded" class="transition-all duration-200 overflow-hidden whitespace-nowrap">
-        {{ item.label }}
-      </span>
-    </Transition>
-  </RouterLink>
+  </svg>
+  <Transition name="nav-text">
+   <span v-show="expanded" class="transition-all duration-200 overflow-hidden whitespace-nowrap">
+     {{ item.label }}
+   </span>
+  </Transition>
+ </RouterLink>
 </template>
 
 <script setup>

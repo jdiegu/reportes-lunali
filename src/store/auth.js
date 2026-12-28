@@ -81,7 +81,7 @@ export const useAuthStore = defineStore('auth', () => {
       localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(data.user))
       return { success: true, user: data.user }
     } catch (err) {
-      error.value = err.response?.data?.message || 'Error al iniciar sesion'
+      error.value = err.response?.data?.message || 'Error al iniciar sesión'
       return { success: false, message: error.value }
     } finally {
       loading.value = false
@@ -104,6 +104,16 @@ export const useAuthStore = defineStore('auth', () => {
     } finally {
       loading.value = false
     }
+  }
+
+  async function updateProfile(payload) {
+    const { usersApi } = await import('../api/axios')
+    const { data } = await usersApi.updateOwn(payload)
+    const nextUser = { ...(user.value || {}), ...(data || {}) }
+    if (!nextUser.avatarSeed) nextUser.avatarSeed = nextUser.username || ''
+    user.value = nextUser
+    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(nextUser))
+    return nextUser
   }
 
   function logout() {
@@ -129,6 +139,7 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     register,
     logout,
+    updateProfile,
     updateBalance,
     fetchMonthlyBalance,
   }

@@ -1,8 +1,8 @@
 <template>
   <div class="min-h-screen" :class="{ 'dark': isDark }">
-    <RouterView />
-    <ToastNotification />
-  </div>
+  <RouterView />
+  <ToastNotification />
+ </div>
 </template>
 
 <script setup>

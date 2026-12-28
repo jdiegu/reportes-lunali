@@ -26,7 +26,7 @@ export const useReportsStore = defineStore("reports", () => {
         role: authStore.user?.role,
       };
       const { data } = await reportsApi.list(queryParams);
-      reports.value = Array.isArray(data) ? data : data?.reports || [];
+      reports.value = Array.isArray(data) ? data : (data?.reports || []);
       pagination.total = reports.value.length;
       pagination.pages = Math.ceil(reports.value.length / 50) || 1;
       pagination.page = queryParams.page;
@@ -49,7 +49,7 @@ export const useReportsStore = defineStore("reports", () => {
         userid: authStore.user?._id,
       };
       const { data } = await reportsApi.list(query);
-      reports.value = Array.isArray(data) ? data : data?.reports || [];
+      reports.value = Array.isArray(data) ? data : (data?.reports || []);
       pagination.total = reports.value.length;
       pagination.pages = Math.ceil(reports.value.length / 50) || 1;
       pagination.page = query.page;
@@ -63,9 +63,9 @@ export const useReportsStore = defineStore("reports", () => {
   async function fetchAdminUsers() {
     try {
       const { data } = await reportsApi.list({ all: true, role: "admin" });
-      const reports = Array.isArray(data) ? data : [];
+      const reportsList = Array.isArray(data) ? data : [];
       const userIds = new Map();
-      reports.forEach((r) => {
+      reportsList.forEach((r) => {
         if (r.user?._id) {
           if (!userIds.has(r.user._id)) {
             userIds.set(r.user._id, {
@@ -176,7 +176,7 @@ export const useReportsStore = defineStore("reports", () => {
       if (currentReport.value && currentReport.value._id === id) {
         await fetchReport(id);
       }
-      return { success: true, message: "Resolución actualizada." };
+      return { success: true, message: "resolución actualizada." };
     } catch (err) {
       return {
         success: false,

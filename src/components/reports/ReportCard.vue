@@ -1,117 +1,117 @@
 <template>
-  <div
-    class="report-card group relative rounded-2xl border cursor-pointer flex flex-col"
+ <div
+   class="report-card group relative rounded-2xl border cursor-pointer flex flex-col"
     :style="cardStyle"
-    @click="emit('navigate')"
-    @mouseenter="hover = true"
-    @mouseleave="hover = false"
+  @click="emit('navigate')"
+  @mouseenter="hover = true"
+  @mouseleave="hover = false"
   >
-    <!-- Decorations -->
-    <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
-      <div class="absolute inset-x-0 top-0 h-[2px]"
-           style="background: linear-gradient(90deg, color-mix(in srgb, var(--text-muted) 28%, transparent), transparent);"></div>
+  <!-- Decorations -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
+   <div class="absolute inset-x-0 top-0 h-[2px]"
+           style="background: linear-gradient(90deg, color-mix(in srgb, var(--text-muted) 28%, transparent), transparent);"> </div>
 
       <Icon :icon="iconId"
             class="absolute -right-3 -bottom-4 w-24 h-24 opacity-[0.04] transition-transform duration-500 group-hover:scale-105"
             style="color: var(--text-muted);" />
 
-      <svg class="absolute inset-x-0 bottom-0 h-16 w-full" viewBox="0 0 240 80" preserveAspectRatio="none">
+   <svg class="absolute inset-x-0 bottom-0 h-16 w-full" viewBox="0 0 240 80" preserveAspectRatio="none">
         <path d="M0 52 C 40 20 80 68 120 48 S 200 18 240 42 L240 80 L0 80 Z" style="fill: var(--text-muted);" opacity="0.03" />
         <path d="M0 64 C 50 42 92 76 142 58 S 210 38 240 56 L240 80 L0 80 Z" style="fill: var(--text-muted);" opacity="0.05" />
-      </svg>
-    </div>
+   </svg>
+  </div>
 
     <span v-if="showAgePill" class="float-pill" style="background: var(--rose-gradient); color: #ffffff;">
-      <Clock class="w-3 h-3 shrink-0" />
-      {{ ageLabel }}
-    </span>
+   <Clock class="w-3 h-3 shrink-0" />
+    {{ ageLabel }}
+  </span>
 
-    <div class="relative z-10 flex flex-col h-full">
-      <div class="flex items-start justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+  <div class="relative z-10 flex flex-col h-full">
+   <div class="flex items-start justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-1.5 min-w-0">
           <span class="tag" :style="{ background: statusBg, color: statusColor }">
-            <span class="w-1.5 h-1.5 rounded-full" :style="{ background: statusColor }"></span>
-            {{ statusLabel }}
-          </span>
+            <span class="w-1.5 h-1.5 rounded-full" :style="{ background: statusColor }"> </span>
+       {{ statusLabel }}
+     </span>
           <span v-if="isStale" class="tag" :style="{ background: statusBg, color: statusColor }">
-            <AlertTriangle class="w-3 h-3 shrink-0" />
-            {{ staleDays }} días sin resolver
-          </span>
+      <AlertTriangle class="w-3 h-3 shrink-0" />
+       {{ staleDays }} días sin resolver
+     </span>
           <span v-else-if="isNew" class="tag" :style="{ background: statusBg, color: statusColor }">
-            <span class="w-1.5 h-1.5 rounded-full" :style="{ background: statusColor }"></span>
-            Nuevo
-          </span>
+            <span class="w-1.5 h-1.5 rounded-full" :style="{ background: statusColor }"> </span>
+       Nuevo
+     </span>
           <span v-if="report.is_batch" class="tag" style="background: var(--warning-bg); color: var(--warning);">Lote</span>
           <span v-else class="tag" :style="{ background: typeBg, color: typeColor }">
             {{ report.platform_type === 'profile' ? 'Perfil' : 'Cuenta' }}
-          </span>
-        </div>
+     </span>
+    </div>
 
-        <div class="menu-wrap relative shrink-0 -mt-1 -mr-1" @click.stop>
-          <button
-            @click="menuOpen = !menuOpen"
-            class="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
+    <div class="menu-wrap relative shrink-0 -mt-1 -mr-1" @click.stop>
+     <button
+      @click="menuOpen = !menuOpen"
+       class="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
             :style="{ background: menuOpen ? 'var(--rose-lighter)' : 'transparent', color: menuOpen ? 'var(--rose-primary)' : 'var(--text-muted)' }"
-            title="Opciones"
-          >
-            <MoreVertical class="w-4 h-4" />
-          </button>
-          <Transition name="menu-pop">
-            <div
-              v-if="menuOpen"
-              class="absolute right-0 top-8 z-30 rounded-xl border p-1 min-w-[175px]"
+       title="Opciones"
+      >
+      <MoreVertical class="w-4 h-4" />
+     </button>
+     <Transition name="menu-pop">
+      <div
+        v-if="menuOpen"
+        class="absolute right-0 top-8 z-30 rounded-xl border p-1 min-w-[175px]"
               style="background: var(--bg-card); border-color: var(--border-color); box-shadow: 0 8px 24px rgba(0,0,0,0.14);"
-            >
-              <button class="menu-item" @click.stop="goDetail">
-                <Eye class="w-3.5 h-3.5" /> Ver detalle
-              </button>
-              <template v-if="canManage">
-                <button v-if="report.status !== 'resolved'" class="menu-item" @click.stop="onResolve">
-                  <CheckCircle class="w-3.5 h-3.5" /> Resolver
-                </button>
-                <button v-if="report.status !== 'resolved'" class="menu-item" @click.stop="onToggleStatus">
-                  <RefreshCw class="w-3.5 h-3.5" />
+       >
+       <button class="menu-item" @click.stop="goDetail">
+        <Eye class="w-3.5 h-3.5" /> Ver detalle
+       </button>
+       <template v-if="canManage">
+        <button v-if="report.status !== 'resolved'" class="menu-item" @click.stop="onResolve">
+         <CheckCircle class="w-3.5 h-3.5" /> Resolver
+        </button>
+        <button v-if="report.status !== 'resolved'" class="menu-item" @click.stop="onToggleStatus">
+         <RefreshCw class="w-3.5 h-3.5" />
                   {{ report.status === 'pending' ? 'Marcar en proceso' : 'Marcar pendiente' }}
-                </button>
-                <button v-else class="menu-item" @click.stop="onEditResolution">
-                  <Pencil class="w-3.5 h-3.5" /> Editar resolución
-                </button>
-              </template>
-            </div>
-          </Transition>
-        </div>
+        </button>
+        <button v-else class="menu-item" @click.stop="onEditResolution">
+         <Pencil class="w-3.5 h-3.5" /> Editar resolución
+        </button>
+       </template>
       </div>
+     </Transition>
+    </div>
+   </div>
 
-      <div class="flex items-center gap-3 mt-3 mb-2.5 min-w-0">
+   <div class="flex items-center gap-3 mt-3 mb-2.5 min-w-0">
         <div class="card-icon shrink-0 transition-all duration-300" :style="iconStyle">
           <Icon :icon="iconId" class="w-6 h-6" :style="{ color: platformColor }" />
-        </div>
-        <div class="min-w-0 flex-1">
-          <p class="text-base font-bold truncate leading-tight" style="color: var(--text-primary);">{{ report.platform }}</p>
-          <p class="text-xs truncate mt-0.5" style="color: var(--text-muted);">{{ report.is_batch ? `${batchCount} cuentas en lote` : report.mail }}</p>
-        </div>
-      </div>
+    </div>
+    <div class="min-w-0 flex-1">
+          <p class="text-base font-bold truncate leading-tight" style="color: var(--text-primary);">{{ report.platform }} </p>
+          <p class="text-xs truncate mt-0.5" style="color: var(--text-muted);">{{ report.is_batch ? `${batchCount} cuentas en lote` : report.mail }} </p>
+    </div>
+   </div>
 
-      <div v-if="resolutionChip" class="flex flex-wrap items-center gap-1.5 mb-3">
+   <div v-if="resolutionChip" class="flex flex-wrap items-center gap-1.5 mb-3">
         <span class="tag max-w-full" :style="resolutionChip.style">
           <component :is="resolutionChip.icon" class="w-3 h-3 shrink-0" />
-          <span class="truncate">{{ resolutionChip.label }}</span>
-        </span>
-      </div>
+     <span class="truncate">{{ resolutionChip.label }} </span>
+    </span>
+   </div>
 
       <div class="mt-auto pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border-color);">
         <p v-if="showUser && report.user" class="text-[11px] flex items-center gap-1 min-w-0 truncate" style="color: var(--text-muted);">
-          <User class="w-3 h-3 shrink-0" />
-          <span class="truncate">{{ report.user.username }}</span>
-        </p>
-        <span v-else></span>
+     <User class="w-3 h-3 shrink-0" />
+     <span class="truncate">{{ report.user.username }} </span>
+    </p>
+    <span v-else> </span>
         <p class="text-[11px] flex items-center gap-1 shrink-0" style="color: var(--text-muted);">
-          <Calendar class="w-3 h-3" />
-          {{ createdDate }}
-        </p>
-      </div>
-    </div>
+     <Calendar class="w-3 h-3" />
+      {{ createdDate }}
+    </p>
+   </div>
   </div>
+ </div>
 </template>
 
 <script setup>
@@ -190,7 +190,7 @@ const statusBg = computed(() => ({
 
 const cardStyle = computed(() => ({
   borderColor: hover.value
-    ? 'color-mix(in srgb, var(--text-muted) 35%, var(--border-color))'
+  ? 'color-mix(in srgb, var(--text-muted) 35%, var(--border-color))'
     : 'var(--border-color)',
   background: 'linear-gradient(155deg, color-mix(in srgb, var(--text-muted) 4%, var(--bg-card)) 0%, var(--bg-card) 58%)',
   boxShadow: hover.value ? '0 8px 22px rgba(0, 0, 0, 0.08)' : 'var(--card-shadow)',
@@ -244,9 +244,9 @@ const isNew = computed(() => {
   if (isNaN(created.getTime())) return false
   const now = new Date()
   return created.getFullYear() === now.getFullYear()
-    && created.getMonth() === now.getMonth()
-    && created.getDate() === now.getDate()
-    && props.report.status !== 'resolved'
+   && created.getMonth() === now.getMonth()
+   && created.getDate() === now.getDate()
+   && props.report.status !== 'resolved'
 })
 
 const ageLabel = computed(() => {
@@ -260,30 +260,30 @@ const resolutionChip = computed(() => {
 
   let icon, label
   if (res.type === 'replace') {
-    icon = ArrowRight
-    if (res.replaced_mail) label = res.replaced_mail
-    else if (res.replaced_mails && res.replaced_mails.length > 0) {
-      label = res.replaced_mails.length === 1
-        ? res.replaced_mails[0]
+   icon = ArrowRight
+   if (res.replaced_mail) label = res.replaced_mail
+   else if (res.replaced_mails && res.replaced_mails.length > 0) {
+    label = res.replaced_mails.length === 1
+    ? res.replaced_mails[0]
         : `${res.replaced_mails.length} nuevos correos`
-    } else {
-      label = 'Reemplazo'
-    }
+   } else {
+    label = 'Reemplazo'
+   }
     return { icon, label, style: { background: 'var(--info-bg)', color: 'var(--info)' } }
   }
   if (res.type === 'credit') {
-    icon = DollarSign
-    label = `$${Number(res.credit_amount || 0).toFixed(2)}`
+   icon = DollarSign
+   label = `$${Number(res.credit_amount || 0).toFixed(2)}`
     return { icon, label, style: { background: 'var(--success-bg)', color: 'var(--success)' } }
   }
   if (res.type === 'reject') {
-    icon = XCircle
-    label = 'No procede'
+   icon = XCircle
+   label = 'No procede'
     return { icon, label, style: { background: 'var(--error-bg)', color: 'var(--error)' } }
   }
   if (res.type === 'reactivated') {
-    icon = RotateCcw
-    label = 'Reactivada'
+   icon = RotateCcw
+   label = 'Reactivada'
     return { icon, label, style: { background: 'var(--success-bg)', color: 'var(--success)' } }
   }
   return null
